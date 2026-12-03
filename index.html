@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iOS Home Screen web app: the empty band at the bottom</title>
+  <style>
+    body { max-width: 620px; margin: 0 auto; padding: 24px 16px; font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #222; }
+    code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; }
+    a.test { display: block; margin: 12px 0; padding: 14px 16px; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 600; }
+    .dvh { background: #c33; } .vh { background: #1a7a46; }
+  </style>
+</head>
+<body>
+  <h1>iOS Home Screen web app: the empty band at the bottom</h1>
+  <p>Two test pages that differ only in the root's height. On an iPhone, open each one in Safari,
+     tap <b>Share → Add to Home Screen</b>, then open the new icon <b>with the phone upright</b>.</p>
+  <a class="test dvh" href="dvh.html">dvh.html: root <code>100dvh</code> (shows the band)</a>
+  <a class="test vh" href="vh.html">vh.html: root <code>100vh</code> (the fix)</a>
+  <p>Green to the bottom edge means no band; a red band at the bottom is the bug.
+     Explanation, measurements and the fix:
+     <a href="https://github.com/LivingSparks10/ios-pwa-status-bar-gap">README on GitHub</a>.</p>
+  <p>Please report what you see (iPhone model, iOS version) in an
+     <a href="https://github.com/LivingSparks10/ios-pwa-status-bar-gap/issues">issue</a>.</p>
+</body>
+</html>

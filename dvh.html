@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gap dvh">
+  <title>Gap test: 100dvh</title>
+  <style>
+    /* The root background: iOS paints the band (if any) with it, so the band shows red. */
+    html { background: #e33; }
+    /* THE ONLY DIFFERENCE from vh.html: the root is 100dvh tall. */
+    html, body { margin: 0; height: 100dvh; overflow: hidden; }
+    body {
+      box-sizing: border-box; background: #1a7a46; color: #fff; font: 16px/1.45 -apple-system, system-ui, sans-serif;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    code { background: rgba(0, 0, 0, .25); padding: 1px 5px; border-radius: 4px; }
+    #out { font: 14px/1.6 ui-monospace, Menlo, monospace; white-space: pre; }
+    .bottom { text-align: center; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Root <code>height: 100dvh</code></h1>
+    <p>Add this page to the Home Screen and open it with the phone upright.
+       Green to the bottom edge: no band. A red band at the bottom: the bug.</p>
+    <div id="out"></div>
+  </div>
+  <div class="bottom">▼ bottom of the page ▼</div>
+  <script>
+    const out = document.getElementById('out');
+    const t0 = performance.now();
+    const mode = ['fullscreen', 'standalone', 'minimal-ui', 'browser'].find(m => matchMedia(`(display-mode: ${m})`).matches);
+    let first = null;
+    const show = () => {
+      const now = `${innerWidth} × ${innerHeight}`;
+      if (first === null) first = now;
+      out.textContent =
+        `innerWidth × innerHeight  ${now}\n` +
+        `at launch                 ${first}\n` +
+        `visualViewport height     ${Math.round(visualViewport.height)}\n` +
+        `screen                    ${screen.width} × ${screen.height}\n` +
+        `display-mode              ${mode}\n` +
+        `last change               ${Math.round(performance.now() - t0)} ms after launch`;
+    };
+    show();
+    addEventListener('resize', show);
+    visualViewport.addEventListener('resize', show);
+  </script>
+</body>
+</html>
