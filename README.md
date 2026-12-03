@@ -171,7 +171,7 @@ the model, the iOS version, and what `dvh.html` and `vh.html` show.
 
 ## Support
 
-If this saved you some time, you can buy me a coffee: **TODO: Buy Me a Coffee link**
+If this saved you some time, you can buy me a coffee on [Ko-fi](https://ko-fi.com/livingsparks) ☕
 
 ## License
 

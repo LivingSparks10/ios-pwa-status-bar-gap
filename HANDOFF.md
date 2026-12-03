@@ -12,6 +12,7 @@ verticale. Nato dalla issue #163 di Skies (3 dicembre 2026): la correzione √® l√
 | `vh.html` | Identica, con la radice a `100vh`: la correzione |
 | `index.html` | Pagina d'ingresso di GitHub Pages con i link alle due prove |
 | `.github/ISSUE_TEMPLATE/device-report.md` | Modulo per chi riporta il risultato dal suo iPhone |
+| `.github/FUNDING.yml` | Link Ko-fi per il pulsante "Sponsor" del repo |
 | `LICENSE` | MIT |
 
 Online: repo `https://github.com/LivingSparks10/ios-pwa-status-bar-gap`, pagine di prova
@@ -29,8 +30,9 @@ Online: repo `https://github.com/LivingSparks10/ios-pwa-status-bar-gap`, pagine 
 
 ## Da fare
 
-- [ ] **Buy Me a Coffee**: creare la pagina su buymeacoffee.com e sostituire `TODO: Buy Me a Coffee link` nella sezione
-      "Support" del README.
+- [x] **Donazioni**: Ko-fi `https://ko-fi.com/livingsparks` nella sezione "Support" del README e in
+      `.github/FUNDING.yml` (pulsante "Sponsor" del repo).
+- [ ] **GitHub Sponsors**: quando GitHub approva il profilo, aggiungere `github: LivingSparks10` a `.github/FUNDING.yml`.
 - [ ] **Provare le due pagine dal sito di Pages** su un iPhone (Aggiungi a Home, apertura in verticale) e scrivere l'esito
       nel README se cambia qualcosa.
 - [ ] **Far conoscere il repo** (bozze da preparare): commento sul bug WebKit 254868, risposte su Stack Overflow alle
