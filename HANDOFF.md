@@ -10,7 +10,9 @@ verticale. Nato dalla issue #163 di Skies (3 dicembre 2026): la correzione è l�
 | `README.md` | Il documento per la comunità, in inglese: sintomo, misure, correzione, cosa non funziona, prova, collegamenti |
 | `dvh.html` | Pagina di prova con la radice a `100dvh`: mostra la banda (rossa) |
 | `vh.html` | Identica, con la radice a `100vh`: la correzione |
-| `index.html` | Pagina d'ingresso di GitHub Pages con i link alle due prove |
+| `index.html` | Pagina di GitHub Pages: l'articolo completo, con i metadati SEO (descrizione, Open Graph, Twitter, JSON-LD `TechArticle` e `FAQPage`, canonical) e i link alle due prove |
+| `og-image.png` | Immagine 1200 × 630 per le anteprime dei link (rifatta da un HTML con lo screenshot di Chrome) |
+| `sitemap.xml` | Le tre pagine, da dare a Google Search Console e Bing Webmaster Tools |
 | `.github/ISSUE_TEMPLATE/device-report.md` | Modulo per chi riporta il risultato dal suo iPhone |
 | `.github/FUNDING.yml` | Link Ko-fi per il pulsante "Sponsor" del repo |
 | `LICENSE` | MIT |
@@ -33,6 +35,12 @@ Online: repo `https://github.com/LivingSparks10/ios-pwa-status-bar-gap`, pagine 
 - [x] **Donazioni**: Ko-fi `https://ko-fi.com/livingsparks` nella sezione "Support" del README e in
       `.github/FUNDING.yml` (pulsante "Sponsor" del repo).
 - [ ] **GitHub Sponsors**: quando GitHub approva il profilo, aggiungere `github: LivingSparks10` a `.github/FUNDING.yml`.
+- [ ] **Search Console e Bing Webmaster Tools**: aggiungere la proprietà (prefisso URL
+      `https://livingsparks10.github.io/ios-pwa-status-bar-gap/`, verifica con un meta tag in `index.html`), inviare
+      `sitemap.xml`, chiedere l'indicizzazione della pagina.
+- [ ] **Anteprima social del repo**: caricare `og-image.png` in Settings → General → Social preview (l'API non lo fa).
+- [ ] Se si cambia il testo: tenere allineati README e `index.html` (stesso contenuto) e aggiornare `dateModified`
+      nel JSON-LD e `lastmod` nella sitemap.
 - [ ] **Provare le due pagine dal sito di Pages** su un iPhone (Aggiungi a Home, apertura in verticale) e scrivere l'esito
       nel README se cambia qualcosa.
 - [ ] **Far conoscere il repo** (bozze da preparare): commento sul bug WebKit 254868, risposte su Stack Overflow alle

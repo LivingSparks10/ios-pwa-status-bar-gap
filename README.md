@@ -1,12 +1,15 @@
-# iOS Home Screen web app: the empty band at the bottom in portrait
+# 📱 iOS Home Screen web app (PWA): the empty band at the bottom in portrait
 
 **Your web app, added to the iPhone Home Screen and opened in portrait, does not reach the bottom of the screen.** A band
 as tall as the status bar stays empty at the bottom until you rotate the phone. This page explains what we measured,
 the CSS fix that removed it on our iPhone, and what did *not* work.
 
-**Test it on your iPhone:** <https://livingsparks10.github.io/ios-pwa-status-bar-gap/>
+🧪 **Test it on your iPhone:** <https://livingsparks10.github.io/ios-pwa-status-bar-gap/>
 
-## TL;DR
+Also known as: *PWA white bar at the bottom on iPhone*, *gap at the bottom of a standalone web app*, *bottom safe area
+not filled*, *100dvh too short in PWA*, *empty space after Add to Home Screen*, *black-translucent bottom gap*.
+
+## ⚡ TL;DR
 
 If your page has `viewport-fit=cover`, `apple-mobile-web-app-status-bar-style` set to `black-translucent`, and a root sized
 with `100dvh` (or `100%`), size the root with `100vh` **in the installed app only**:
@@ -23,9 +26,9 @@ Launched in portrait, iOS still starts the app one status bar short. With the ro
 screen within about a second (0.4 to 0.9 s in our tests) and fires a `resize`. With the root at `100dvh`, it stays short
 until the phone is rotated.
 
-No icon reinstall is needed: iOS reads this CSS at every launch.
+No icon reinstall is needed: iOS reads this CSS at every launch. ✅
 
-## The symptom
+## 🔍 The symptom
 
 - The page uses `<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">` and
   `viewport-fit=cover`: drawn behind the status bar, full screen.
@@ -38,7 +41,7 @@ No icon reinstall is needed: iOS reads this CSS at every launch.
 - In landscape it is always fine. In a normal Safari tab it does not happen.
 - With the rotation lock on, the band stays for the whole session.
 
-## What we measured
+## 📏 What we measured
 
 The page logged its viewport to a server at every launch and at every event (`resize`, `orientationchange`,
 `visualViewport` events), plus every 100 ms for the first seconds. The tester tapped "band" / "no band" on screen to
@@ -58,7 +61,7 @@ At launch in portrait, with the original page (root `100dvh`):
 So iOS already knows the full height at launch: `100vh` and `100lvh` are 932. Only the viewport the page lives in is
 short.
 
-### The variants
+### 🔬 The variants
 
 To find the cause, the server gave the page a different variant at each launch, in turn. The tester only relaunched the
 app and marked what they saw; the variant's name was on screen and in the log.
@@ -66,7 +69,7 @@ app and marked what they saw; the variant's name was on screen and in the log.
 | Variant | Height after 4 s | Band |
 |---|---|---|
 | original (root `100dvh`, `overflow: hidden`) | 873 | yes |
-| root `100vh` (`html, body { height: 100vh }`) | **932** | **no** (2 launches out of 2) |
+| root `100vh` (`html, body { height: 100vh }`) | **932** | 🎉 **no** (2 launches out of 2) |
 | root with no height and no `overflow` | 873 | yes (2 of 2) |
 | viewport meta of a page that fills the screen (`minimal-ui, …, viewport-fit=cover`) | 873 | yes |
 | viewport meta with `height=device-height, shrink-to-fit=no` | 873 | yes |
@@ -76,7 +79,7 @@ Then the fix in the real app, with the rule scoped to `display-mode: standalone`
 3 without the band**, in the menu and during play, with rotations back and forth. The app launched at 873 and reached
 932 after 398, 714 and 857 ms.
 
-### What did not work
+### 🚫 What did not work
 
 Each of these was measured on the phone:
 
@@ -91,7 +94,7 @@ Each of these was measured on the phone:
 Many write-ups online conclude that no CSS can fix this and switch the status bar to `default`, giving up the full
 screen. On our iPhone the root's height unit made the difference.
 
-## Why it works (our reading, not confirmed by Apple)
+## 🤔 Why it works (our reading, not confirmed by Apple)
 
 At launch in portrait, a Home Screen app with `black-translucent` starts with a viewport one status bar short. iOS then
 seems to size the app to fit the page: a root of `100dvh` matches the short viewport, so nothing changes. A root of
@@ -99,7 +102,7 @@ seems to size the app to fit the page: a root of `100dvh` matches the short view
 
 This is an observation from measurements, not documented behaviour. It may change between iOS versions.
 
-## Things to know when you apply it
+## 🧭 Things to know when you apply it
 
 - **Scope it to the installed app.** In a browser tab `100vh` can be taller than the visible area (the toolbars), so
   keep `100dvh` there. The `display-mode` media query does that.
@@ -110,7 +113,7 @@ This is an observation from measurements, not documented behaviour. It may chang
   controls sit at the bottom.
 - **Other root heights.** `height: 100%` behaved like `100dvh` in our measurements (873).
 
-## Try it on your iPhone
+## 🧪 Try it on your iPhone
 
 A minimal test: two pages that differ only in the root's height, live at
 <https://livingsparks10.github.io/ios-pwa-status-bar-gap/>. Open each in Safari, tap **Share → Add to Home Screen**,
@@ -151,14 +154,14 @@ The core of `dvh.html` (shows the band):
 
 Green to the bottom edge means no band. A red band at the bottom is the bug.
 
-## Reports from other devices
+## 📮 Reports from other devices
 
 Tested so far on **one iPhone (430 × 932 pt screen), iOS 18.2**. Reports from iOS 26 and 27 describe a band that no
 element can reach, possibly a different regression. Results from other iPhones and iOS versions are welcome:
 [open an issue](https://github.com/LivingSparks10/ios-pwa-status-bar-gap/issues/new?template=device-report.md) with
 the model, the iOS version, and what `dvh.html` and `vh.html` show.
 
-## Related
+## 🔗 Related
 
 - WebKit bug [254868](https://bugs.webkit.org/show_bug.cgi?id=254868): incorrect height values when `viewport-fit=cover`
   is set for installed web apps
@@ -169,10 +172,26 @@ the model, the iOS version, and what `dvh.html` and `vh.html` show.
 - [PWA iOS Explorer](https://pwa-test.xefig.workers.dev/): live test page for viewport and status bar settings; its guide
   says "always use `100vh`"
 
-## Support
+## 🫠 The cost of this bug
 
-If this saved you some time, you can buy me a coffee on [Ko-fi](https://ko-fi.com/livingsparks) ☕
+A game that worked fine, except for one band at the bottom. It took more hours than we'd like to admit. The real numbers
+from the debug log:
 
-## License
+| | |
+|---|---|
+| 🚀 App launches logged | 25 |
+| 🔄 Phone rotations logged | 21 (plus countless unlogged ones out of spite) |
+| 🧪 Variants written / tried on the phone | 14 / 9 |
+| 📝 Lines of viewport log | 375 |
+| 🗑️ Test icons added to and removed from the Home Screen | lost count |
+| 🎮 Unrelated web games opened "for research" | a few (one of them filled the screen, so a fix had to exist) |
+| ✏️ Characters in the final fix | about 30 |
+
+## ☕ Support
+
+If this saved you from rotating your phone 21 times, you can buy me a coffee on
+[Ko-fi](https://ko-fi.com/livingsparks) ☕ A ⭐ on the repo also helps others find it.
+
+## 📄 License
 
 [MIT](LICENSE): use the code and the text freely, keeping the copyright notice.
