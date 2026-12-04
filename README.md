@@ -1,4 +1,4 @@
-# 📱 iOS Home Screen web app (PWA): the empty band at the bottom in portrait
+# 📱 Solved: iOS Home Screen web app (PWA) gap at the bottom in portrait
 
 **Your web app, added to the iPhone Home Screen and opened in portrait, does not reach the bottom of the screen.** A band
 as tall as the status bar stays empty at the bottom until you rotate the phone. This page explains what we measured,

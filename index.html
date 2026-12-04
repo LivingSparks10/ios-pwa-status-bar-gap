@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>iOS PWA: empty band at the bottom in portrait (black-translucent + 100dvh) – the CSS fix</title>
+  <title>Solved: iOS PWA gap at the bottom in portrait (100dvh → 100vh fix)</title>
   <meta name="description" content="Your iPhone Home Screen web app leaves an empty band at the bottom when opened upright? Measurements, the one-line CSS fix (100vh in standalone mode), test pages and what does not work.">
   <meta name="keywords" content="iOS PWA bottom gap, PWA empty space bottom iPhone, black-translucent status bar, 100dvh vs 100vh, standalone, viewport-fit=cover, safe-area-inset, Add to Home Screen, WebKit bug">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="LivingSparks10">
   <meta name="theme-color" content="#1a7a46">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://livingsparks10.github.io/ios-pwa-status-bar-gap/">
   <link rel="sitemap" type="application/xml" href="https://livingsparks10.github.io/ios-pwa-status-bar-gap/sitemap.xml">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="iOS PWA status bar gap">
-  <meta property="og:title" content="iOS PWA: the empty band at the bottom in portrait, and the CSS fix">
+  <meta property="og:title" content="Solved: iOS PWA gap at the bottom in portrait, the CSS fix">
   <meta property="og:description" content="Home Screen web app one status bar short when opened upright? Root at 100vh in standalone mode fixes it. Measurements and test pages.">
   <meta property="og:url" content="https://livingsparks10.github.io/ios-pwa-status-bar-gap/">
   <meta property="og:image" content="https://livingsparks10.github.io/ios-pwa-status-bar-gap/og-image.png">
@@ -23,7 +24,7 @@
   <meta property="og:image:alt" content="An iPhone with a red empty band at the bottom next to one filled to the edge, with the CSS fix">
   <meta property="article:published_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="iOS PWA: the empty band at the bottom in portrait, and the CSS fix">
+  <meta name="twitter:title" content="Solved: iOS PWA gap at the bottom in portrait, the CSS fix">
   <meta name="twitter:description" content="Root at 100vh in standalone mode fills the screen. Measurements, test pages, what does not work.">
   <meta name="twitter:image" content="https://livingsparks10.github.io/ios-pwa-status-bar-gap/og-image.png">
 
@@ -33,7 +34,7 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "iOS PWA: the empty band at the bottom in portrait, and the CSS fix",
+        "headline": "Solved: iOS PWA gap at the bottom in portrait, the CSS fix",
         "description": "An iPhone Home Screen web app with black-translucent and viewport-fit=cover opens one status bar short in portrait. Sizing the root with 100vh in standalone mode fills the screen.",
         "datePublished": "2026-12-03",
         "dateModified": "2026-12-03",
@@ -93,6 +94,8 @@
     .tldr { border-left: 4px solid var(--green); background: #f1f8f4; padding: 4px 16px; border-radius: 0 10px 10px 0; }
     .fun { background: #fff8e6; border-radius: 12px; padding: 4px 18px 10px; }
     .coffee { display: inline-block; margin-top: 6px; padding: 12px 18px; border-radius: 999px; background: #ff5e5b; color: #fff; font-weight: 700; text-decoration: none; }
+    .meta { color: var(--muted); font-size: .92em; }
+    header img { width: 100%; height: auto; border-radius: 12px; margin: 8px 0 4px; }
     footer { margin-top: 3em; color: var(--muted); font-size: .9em; }
   </style>
 </head>
@@ -100,9 +103,11 @@
 <main>
 <article>
   <header>
-    <h1>📱 iOS Home Screen web app: the empty band at the bottom in portrait</h1>
+    <h1>📱 Solved: iOS Home Screen web app (PWA) gap at the bottom in portrait</h1>
     <p class="lead">Your PWA, added to the iPhone Home Screen and opened upright, stops one status bar short of the bottom
       edge. Here is what we measured, the CSS fix that removed it, and everything that did <em>not</em> work. 🩹</p>
+    <p class="meta">✅ Solved on iPhone, iOS 18.2 · Last updated <time datetime="2026-12-03">3 December 2026</time></p>
+    <img src="og-image.png" width="1200" height="630" alt="iPhone PWA with a red empty gap at the bottom (root 100dvh) next to one filled to the edge (root 100vh), with the CSS fix">
   </header>
 
   <section class="tldr" aria-label="TL;DR">
