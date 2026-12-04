@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If this fix helped you, please cite or link this repository."
+title: "iOS PWA gap at the bottom in portrait: measurements and the CSS fix"
+type: software
+authors:
+  - name: LivingSparks10
+    website: "https://github.com/LivingSparks10"
+repository-code: "https://github.com/LivingSparks10/ios-pwa-status-bar-gap"
+url: "https://livingsparks10.github.io/ios-pwa-status-bar-gap/"
+license: MIT
+date-released: "2026-12-03"
+keywords:
+  - iOS
+  - PWA
+  - Safari
+  - WebKit
+  - black-translucent
+  - 100dvh
+  - 100vh
+  - safe-area
+  - standalone

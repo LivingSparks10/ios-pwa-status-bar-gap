@@ -10,6 +10,7 @@
   <meta name="author" content="LivingSparks10">
   <meta name="theme-color" content="#1a7a46">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly summary">
   <link rel="canonical" href="https://livingsparks10.github.io/ios-pwa-status-bar-gap/">
   <link rel="sitemap" type="application/xml" href="https://livingsparks10.github.io/ios-pwa-status-bar-gap/sitemap.xml">
 
@@ -115,13 +116,16 @@
     <p>If your page has <code>viewport-fit=cover</code>, <code>apple-mobile-web-app-status-bar-style</code> set to
       <code>black-translucent</code>, and a root sized with <code>100dvh</code> (or <code>100%</code>), size the root with
       <code>100vh</code> <strong>in the installed app only</strong>:</p>
-<pre><code>html, body { height: 100%; height: 100dvh; }   /* browser tab */
+<pre><code>/* iOS PWA bottom gap fix: github.com/LivingSparks10/ios-pwa-status-bar-gap */
+html, body { height: 100%; height: 100dvh; }   /* browser tab */
 
 @media (display-mode: standalone), (display-mode: fullscreen) {
   html, body { height: 100vh; }                /* Home Screen app: full screen */
 }</code></pre>
     <p>iOS still launches the app short, then grows it to the full screen within about a second (0.4–0.9 s in our tests)
       and fires a <code>resize</code>. No need to add the icon again: iOS reads the CSS at every launch. ✅</p>
+    <p>☕ This fix took 25 launches and 21 phone rotations to find. If it saved you time:
+      <a href="https://ko-fi.com/livingsparks" rel="noopener">buy me a coffee on Ko-fi</a>.</p>
   </section>
 
   <h2>🧪 Try it on your iPhone</h2>

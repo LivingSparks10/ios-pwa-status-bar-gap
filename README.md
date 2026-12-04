@@ -15,6 +15,7 @@ If your page has `viewport-fit=cover`, `apple-mobile-web-app-status-bar-style` s
 with `100dvh` (or `100%`), size the root with `100vh` **in the installed app only**:
 
 ```css
+/* iOS PWA bottom gap fix: github.com/LivingSparks10/ios-pwa-status-bar-gap */
 html, body { height: 100%; height: 100dvh; }          /* browser tab: what is actually visible */
 
 @media (display-mode: standalone), (display-mode: fullscreen) {
@@ -27,6 +28,9 @@ screen within about a second (0.4 to 0.9 s in our tests) and fires a `resize`. W
 until the phone is rotated.
 
 No icon reinstall is needed: iOS reads this CSS at every launch. ✅
+
+> ☕ This fix took 25 launches and 21 phone rotations to find. If it saved you time:
+> [buy me a coffee on Ko-fi](https://ko-fi.com/livingsparks).
 
 ## 🔍 The symptom
 

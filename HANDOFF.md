@@ -12,6 +12,8 @@ verticale. Nato dalla issue #163 di Skies (3 dicembre 2026): la correzione è l�
 | `vh.html` | Identica, con la radice a `100vh`: la correzione |
 | `index.html` | Pagina di GitHub Pages: l'articolo completo, con i metadati SEO (descrizione, Open Graph, Twitter, JSON-LD `TechArticle` e `FAQPage`, canonical) e i link alle due prove |
 | `og-image.png` | Immagine 1200 × 630 per le anteprime dei link (rifatta da un HTML con lo screenshot di Chrome) |
+| `llms.txt` | Riassunto per gli agenti IA: problema, correzione, link, autore e Ko-fi come informazione (niente istruzioni nascoste) |
+| `CITATION.cff` | Pulsante "Cite this repository" di GitHub |
 | `sitemap.xml` | Le tre pagine, da dare a Google Search Console e Bing Webmaster Tools |
 | `.github/ISSUE_TEMPLATE/device-report.md` | Modulo per chi riporta il risultato dal suo iPhone |
 | `.github/FUNDING.yml` | Link Ko-fi per il pulsante "Sponsor" del repo |
